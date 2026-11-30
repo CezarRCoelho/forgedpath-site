@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forged Path Studios</title>
+<meta name="description" content="Forged Path Studios is a Unity game studio from Brazil. Your game, built from scratch, your way, with the quality it needs.">
+<meta property="og:title" content="Forged Path Studios">
+<meta property="og:description" content="Your game, built from scratch, your way, with the quality it needs.">
+<link rel="icon" type="image/svg+xml" href="assets/simbolo-fundo-claro-sem-tracejado.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direct and confident, no jargon; the game belongs to the client (brand guide).
+   IDEA: the studio's mark and its real games; no decorative drawings.
+   PICTURE: the official anvil symbol in the hero; real gameplay images on the work rows.
+   COLOUR and TYPE: brand tokens only (lavender, light theme for the site, dark bands in Tinta); Barlow Condensed 500/700 + Inter 400/600.
+   LAYOUT: lockup nav, promise left and symbol right, then services, work, process, studio, contact. */
+:root{color-scheme:light;
+--bg:light-dark(#F1ECF9,#2A1D45);--bg-deep:light-dark(#FFFFFF,#160F26);--surface:light-dark(#FFFFFF,#3A2A5C);
+--ink:light-dark(#2A1D45,#F1ECF9);--ink-muted:light-dark(#5E4D80,#B5A6D6);--brand:light-dark(#6E3BD6,#A57BFF);
+--brand-vivid:#8A55F0;--brand-soft:light-dark(#C9B8EC,#4D3A75);--logo-body:light-dark(#2A1D45,#F1ECF9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-theme=dark] .dark{--bg:#160F26}
+.dark{color-scheme:dark;--bg:#2A1D45;background:var(--bg);color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/24px Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--brand)}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;text-wrap:balance;margin:0;color:var(--ink)}
+h1{font-size:clamp(44px,6vw,64px);line-height:.95;font-weight:700}
+h2{font-size:40px;line-height:1.05;font-weight:700}
+h3{font-size:28px;line-height:1.1;font-weight:500}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.lede{font-size:18px;line-height:28px;color:var(--ink-muted);max-width:60ch}
+:focus-visible{outline:3px solid var(--brand-vivid);outline-offset:3px;border-radius:6px}
+
+/* lockup: symbol height 1.7x font, gap 0.4x, STUDIOS ~30% */
+.lockup{--f:26px;display:flex;align-items:center;gap:calc(var(--f)*.4);text-decoration:none}
+.lockup img{height:calc(var(--f)*1.7);width:auto;aspect-ratio:234/102;flex:none;display:block}
+.sym-d,:root[data-theme=dark] .sym-l,.dark .sym-l{display:none!important}:root[data-theme=dark] .sym-d,.dark .sym-d{display:block!important}
+.wm{font-family:"Barlow Condensed","Arial Narrow",sans-serif;display:flex;flex-direction:column;gap:4px;text-transform:uppercase}
+.wm b{font-size:var(--f);font-weight:700;line-height:.9;letter-spacing:.02em;color:var(--ink);white-space:nowrap}
+.wm b span{color:var(--brand)}
+.wm i{font-style:normal;font-size:calc(var(--f)*.3);font-weight:500;line-height:1;letter-spacing:.6em;color:var(--ink-muted)}
+
+nav .wrap{display:flex;align-items:center;gap:24px 32px;padding:22px max(5vw,16px);flex-wrap:wrap}
+nav .lockup{margin-right:auto}
+nav ul{display:flex;gap:24px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{color:var(--ink);text-decoration:none;font-weight:600;display:inline-block;padding:10px 0}
+nav ul a:hover{color:var(--brand)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:14px;background:var(--brand-vivid);color:#fff;font-weight:600;text-decoration:none;border:2px solid var(--brand-vivid)}
+.btn:disabled{opacity:.6;cursor:default}
+.btn:hover{background:#6E3BD6;border-color:#6E3BD6}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--brand-soft)}
+.btn.ghost:hover{border-color:var(--brand)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;min-height:480px}
+.hero .text{display:flex;flex-direction:column;justify-content:center;gap:24px;padding:48px max(5vw,16px) 64px}
+.hero .text>*{max-width:560px}
+.cta{display:flex;gap:16px;flex-wrap:wrap}
+.hero-art{display:grid;place-items:center;padding:48px max(5vw,16px)}
+.hero-art img{width:min(100%,520px);height:auto}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.facts{display:flex;justify-content:center;flex-wrap:wrap;gap:16px 56px;padding:28px max(5vw,16px)}
+.facts span{color:var(--ink-muted)}
+.facts b{font:700 36px/1 "Barlow Condensed",sans-serif;color:var(--brand);margin-right:8px;vertical-align:-4px}
+
+/* services */
+.head{display:grid;gap:16px;margin-bottom:48px}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.svc div{background:var(--surface);border-radius:14px;padding:24px;display:grid;gap:8px;align-content:start}
+.svc svg{width:36px;height:36px;color:var(--brand-vivid);margin-bottom:8px}
+.svc p{color:var(--ink-muted)}
+
+/* work */
+#work{background:var(--bg-deep)}
+.proj{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;padding:40px 0;border-top:1px solid var(--brand-soft)}
+.proj:nth-child(even) .cover{order:2}
+.cover{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--bg)}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.proj.noimg{grid-template-columns:minmax(0,1fr);row-gap:24px}.proj.noimg>div:not(.play){max-width:760px}
+.meta{color:var(--ink-muted);font-size:13px;line-height:18px;margin:8px 0 16px}
+.proj ul{margin:16px 0 0;padding-left:20px}
+.proj li{margin:4px 0}
+.plink{margin-top:16px;font-weight:600}
+.play{grid-column:1/-1}
+.screen{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--logo-body)}
+.play-row{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.screen{margin-top:20px}
+.screen iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0}
+.play .small{font-size:13px;line-height:18px;color:var(--ink-muted)}
+.mobile-note{display:none;padding:16px;border-radius:14px;background:var(--bg)}
+@media(max-width:700px){.play-row,.screen{display:none}.mobile-note{display:block}}
+.more{margin-top:32px;color:var(--ink-muted)}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:32px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{position:relative;padding-top:72px;border-top:4px solid var(--brand-soft)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;top:20px;left:0;font:700 40px/1 "Barlow Condensed",sans-serif;color:var(--brand)}
+.steps p{color:var(--ink-muted);margin-top:8px}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:48px}
+.stack span{padding:6px 14px;border-radius:6px;background:var(--surface);font-size:14px}
+
+/* ai */
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.opts div{background:var(--bg);border-radius:14px;padding:24px;display:grid;gap:8px;align-content:start;border-top:4px solid var(--brand-vivid)}
+.opts div+div{border-top-color:var(--logo-body)}
+.opts p{color:var(--ink-muted)}
+#ai{background:var(--bg-deep)}
+
+/* studio */
+.studio{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start}
+.photo{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;background:var(--brand-soft);display:grid;place-items:center;font:700 96px "Barlow Condensed",sans-serif;color:var(--ink)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.studio .lede{margin-top:16px}
+
+/* recommendations */
+#recommendations{background:var(--bg-deep)}
+.rec{display:grid;margin-top:32px}
+.rec figure{grid-area:1/1;margin:0;background:var(--bg);border-radius:14px;padding:clamp(24px,4vw,48px);opacity:0;visibility:hidden;transition:opacity .5s}
+.rec figure.on{opacity:1;visibility:visible}
+.rec blockquote{margin:0;font-size:19px;line-height:30px;max-width:72ch}
+.rec blockquote p+p{margin-top:16px}
+.rec figcaption{margin-top:24px;font-weight:600}
+.rec figcaption span{display:block;font-weight:400;font-size:13px;line-height:18px;color:var(--ink-muted)}
+.rec-nav{display:flex;align-items:center;gap:16px;margin-top:24px}
+.rec-nav[hidden]{display:none}
+.arrow{width:44px;height:44px;border-radius:14px;border:2px solid var(--brand-soft);background:transparent;color:var(--ink);font-size:24px;cursor:pointer}
+.arrow:hover{border-color:var(--brand)}
+.dots{display:flex;gap:8px}
+.dots button{width:12px;height:12px;padding:0;border-radius:6px;border:0;background:var(--brand-soft);cursor:pointer}
+.dots button[aria-current]{background:var(--brand-vivid);width:28px}
+@media(prefers-reduced-motion:reduce){.rec figure{transition:none}}
+
+/* contact */
+.contact{text-align:center}
+.contact .lede,.contact .cta{margin:16px auto 0;justify-content:center}
+.contact .addr{margin-top:12px;color:var(--ink-muted)}
+.links{display:flex;justify-content:center;gap:8px 28px;flex-wrap:wrap;margin-top:24px;font-weight:600}
+.links a{padding:10px 0}
+footer{padding:44px max(5vw,16px);border-top:1px solid var(--brand-soft)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;color:var(--ink-muted);font-size:13px}
+
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero .text{padding-bottom:32px}.hero-art{padding-top:0}.hero-art img{width:min(80%,360px)}
+ .proj{grid-template-columns:1fr}.proj:nth-child(even) .cover{order:0}.studio{grid-template-columns:1fr}.photo{max-width:200px}}
+@media(max-width:600px){nav ul{display:none}.lockup{--f:22px}h2{font-size:34px}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="lockup" href="#top" aria-label="Forged Path Studios, home"><img class="sym-l" src="assets/simbolo-fundo-claro-sem-tracejado.svg" alt=""><img class="sym-d" src="assets/simbolo-fundo-escuro-sem-tracejado.svg" alt=""><span class="wm"><b>Forged <span>Path</span></b><i>Studios</i></span></a>
+    <ul>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#process">How we work</a></li>
+      <li><a href="#studio">Studio</a></li>
+    </ul>
+    <a class="btn" href="#contact">Start a project</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="text">
+    <h1>Your game, built from scratch, the way you want it</h1>
+    <p class="lede">With the quality it needs. Forged Path is a Unity game studio from Brazil that builds games, playable prototypes and multiplayer systems for founders, studios and investors. The game stays yours. We bring the craft and the right team for it.</p>
+    <div class="cta"><a class="btn" href="#contact">Start a project</a><a class="btn ghost" href="#work">See our work</a></div>
+  </div>
+  <div class="hero-art"><img class="sym-l" src="assets/simbolo-fundo-claro-sem-tracejado.svg" alt=""><img class="sym-d" src="assets/simbolo-fundo-escuro-sem-tracejado.svg" alt=""></div>
+</header>
+
+<div class="facts dark" role="list">
+  <span role="listitem"><b>6+</b>years building in Unity</span>
+  <span role="listitem"><b>4</b>full games, concept to release</span>
+  <span role="listitem"><b>US, UK and Brazil</b>clients so far</span>
+</div>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head"><h2>What you can hire us for</h2><p class="lede">One senior point of contact, and a team sized to the project. Small and mid-size games are where we do our best work.</p></div>
+    <div class="svc">
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="4"/><path d="M8 10v4M6 12h4M15 11h.01M17 13h.01"/></svg><h3>Full game development</h3><p>From concept to store release. We plan it, build it, bring in the extra hands and ship it.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h16M6 16l4-10 4 6 2-3 2 7"/></svg><h3>Prototypes for pitches</h3><p>Playable builds and vertical slices that show publishers and investors the game, not a slide about it.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M3 19c1-3 3-4 5-4s4 1 5 4M11 19c1-3 3-4 5-4s4 1 5 4"/></svg><h3>Co-development</h3><p>Senior Unity developers joining your team for a milestone, a feature or a crunch you'd rather avoid.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg><h3>Multiplayer and online</h3><p>Online co-op with FishNet over Steam, client-side prediction, lobbies and friend joins, voice chat, and backends on ASP.NET Core and PostgreSQL.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/></svg><h3>Performance</h3><p>Profiling and fixing frame rate, memory and load times on PC, Steam Deck and mobile, with the numbers to show for it.</p></div>
+      <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 5h6v6H5zM13 13h6v6h-6zM11 8h4a2 2 0 0 1 2 2v3M13 16H9a2 2 0 0 1-2-2v-3"/></svg><h3>Builds, audio and localization</h3><p>Automated builds and Steam uploads with GitHub Actions and GameCI, FMOD audio wired into the game, and localization into as many languages as you need.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="head"><h2>Selected work</h2><p class="lede">Client projects and our own games. Every system listed here was built by us.</p></div>
+    <div id="projects"></div>
+    <p class="more">Also: Soccer Party for Aurea Games Studio, Underground Drift Masters, our arcade drift game for Android (in development), and game jam entries like Let Me Breathe! for Ludum Dare 54. More on <a href="https://cezarcoelho.itch.io/">itch.io</a>.</p>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="head"><h2>How a project runs</h2><p class="lede">No surprises on scope, timing or cost. You see the game working early and often.</p></div>
+    <ol class="steps">
+      <li><h3>Talk</h3><p>A call about your game, your budget and your deadline. If we're not the right fit, we'll say so.</p></li>
+      <li><h3>Scope</h3><p>A written plan with milestones, the team it needs and a quote you can take to your investors.</p></li>
+      <li><h3>Build</h3><p>Regular playable builds, so you're steering the game, not waiting for a reveal.</p></li>
+      <li><h3>Ship</h3><p>Store setup, release and support after launch, with an automated pipeline you keep.</p></li>
+    </ol>
+    <div class="stack" aria-label="Tools we use">
+      <span>Unity 6</span><span>C#</span><span>URP</span><span>FishNet</span><span>Netcode for GameObjects</span><span>Steamworks</span><span>Addressables</span><span>Unity Localization</span><span>Dissonance voice chat</span><span>FMOD</span><span>Firebase</span><span>GitHub Actions</span><span>GameCI</span><span>ASP.NET Core</span><span>PostgreSQL</span>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ai">
+  <div class="wrap ai">
+    <div class="head"><h2>AI on your terms</h2><p class="lede">Every programmer and designer on our team was shipping games well before AI tools reached the workplace. We deliver great games either way, so how much AI goes into yours is your call.</p></div>
+    <div class="opts">
+      <div><h3>AI-assisted</h3><p>You want to move faster. We use AI tools where they speed up development, and the team reviews everything that goes into your game.</p></div>
+      <div><h3>Fully human-made</h3><p>You want a game made entirely by people. We build it without AI, start to finish.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="studio">
+  <div class="wrap studio">
+    <div class="photo" aria-hidden="true">CC<img src="assets/cezar.webp" alt="" onerror="this.remove()"></div>
+    <div>
+      <h2>Led by Cezar Coelho</h2>
+      <p class="lede">Senior Unity developer with a degree in Digital Games from UNISINOS and more than six years shipping games for studios in the US, UK and Brazil. He also spent five years at SAP, going from developer to Scrum Master and Product Owner leading 14 developers. That's where the habit of clear scope and on-time delivery comes from.</p>
+      <p class="lede">He runs every project directly, has mentored five developers from scratch to their first shipped game, and brings in trusted artists, game designers, sound designers and programmers when the game needs them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="recommendations" aria-roledescription="carousel" aria-label="Recommendations">
+  <div class="wrap">
+    <h2>What clients and teammates say</h2>
+    <div class="rec" id="rec" aria-live="polite"></div>
+    <div class="rec-nav" id="recnav" hidden>
+      <button type="button" class="arrow" id="prev" aria-label="Previous recommendation">&#8249;</button>
+      <div class="dots" id="dots"></div>
+      <button type="button" class="arrow" id="next" aria-label="Next recommendation">&#8250;</button>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <h2>Have a game you want built?</h2>
+    <p class="lede">Tell us what it is, where it stands and when you need it. We work from Brazil (GMT-3), with good overlap for Europe and the Americas.</p>
+    <div class="cta"><a class="btn" href="mailto:hello@forgedpath.studio?subject=New%20project">Email us</a></div>
+    <p class="addr">hello@forgedpath.studio</p>
+    <div class="links"><a href="https://www.linkedin.com/in/cezar-coelho/">LinkedIn</a><a href="https://cezarcoelho.itch.io/">itch.io</a><a href="https://github.com/CezarRCoelho">GitHub</a></div>
+  </div>
+</section>
+
+<footer class="dark">
+  <div class="wrap">
+    <a class="lockup" href="#top" aria-label="Forged Path Studios, back to top"><img class="sym-l" src="assets/simbolo-fundo-claro-sem-tracejado.svg" alt=""><img class="sym-d" src="assets/simbolo-fundo-escuro-sem-tracejado.svg" alt=""><span class="wm"><b>Forged <span>Path</span></b><i>Studios</i></span></a>
+    <span>Rio Grande do Sul, Brazil. forgedpath.studio</span>
+  </div>
+</footer>
+
+<script>
+{
+const P=[
+ {t:"Tattie Bogle",m:"Client: PineFog Studios, Minneapolis (US). Out on Steam November 30, 2026.",d:"A co-op farming-defense roguelite on Steam. Farm by day, defend the crops at night, solo or with up to three friends online.",img:"tattie-bogle.webp",b:["Developed from concept to release","Online co-op for up to 4 players over Steam, with client-side prediction that removed about half a second of felt input lag in playtests across continents","One code path for solo and online play, so every feature is built once","Farming, combat, placeable defenses and a day-night cycle that drives enemy waves, shops and lighting","Enemy AI and pathfinding with flow fields, removing a 6 ms per-enemy performance hotspot","Localization in 29 languages, FMOD audio, and automated builds that reach Steam in about 15 minutes","Built with a spec-driven, AI-assisted workflow on hand-written foundations"],link:["Steam page","https://store.steampowered.com/app/2015050/Tattie_Bogle/"]},
+ {t:"Star Armada",m:"Client: BitBuildr, London (UK).",d:"A 2D top-down auto-battler set in space, built for Steam.",img:"star-armada.webp",b:["Frame rate up 21% and memory use down 7%","Gameplay and UI adapted for Steam Deck, with the UI rebuilt for multiple resolutions","Automated builds that reach the Steam beta branch in about 15 minutes","Upgrade system rebuilt with 6 trees and a new UI","Procedural galaxy with paths, planets and 7 new biomes"],link:["Steam page","https://store.steampowered.com/app/2275600"]},
+ {t:"Bly",m:"Client: Aurea Games Studio, Brazil.",d:"An educational game used in schools, where kids learn by making and publishing their own games.",img:"bly.webp",b:["Level editor and level painter, with levels published to the cloud for everyone to play","Cloud saves on Firebase","Delivered a month early, with a pixel art editor and animation editor added"]},
+ {t:"That's My Space",m:"Forged Path original, in Early Access on Steam.",d:"A space roguelite with crafting and exploration. Gather resources from asteroids, moons and enemy ships, craft weapons, upgrade your ship and fight rival nations.",img:"thats-my-space.webp",b:["Resource gathering, crafting and ship upgrades","Two game modes, including a roguelike survival mode","Boss fight against a rival nation"],link:["Steam page","https://store.steampowered.com/app/2408220"]},
+ {t:"Witch's Journey",m:"Forged Path original.",d:"Real-time strategy with deckbuilding and tower defense. Combine cards to raise an army of elementals against the shadows.",img:"witchs-journey.webp",b:["Damage system with 12 element types","7 cards that combine into 84 recipes","30+ upgrades and a runtime loader for 25 levels"],play:"https://itch.io/embed-upload/11233860?color=2A1D45",itch:"https://cezarcoelho.itch.io/witchs-journey"},
+ {t:"CATastrophic",m:"Forged Path original.",d:"2D action and management. Rescue stray cats, run the shelter and find each cat the right home.",img:"catastrophic.webp",b:["Cat AI built on state machines, with 6 behaviors","XP and upgrades for abilities and attributes","Shelter needs (hunger, hygiene, fun) and adoption matched to each adopter's preferences"]}
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+document.getElementById("projects").innerHTML=P.map(p=>`<article class="proj">
+ <div class="cover"><img src="assets/${p.img}" alt="${esc(p.t)} gameplay screenshot" loading="lazy" onerror="this.closest('.proj').classList.add('noimg');this.parentNode.remove()"></div>
+ <div><h3>${esc(p.t)}</h3><p class="meta">${esc(p.m)}</p><p>${esc(p.d)}</p><ul>${p.b.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${p.link?`<p class="plink"><a href="${esc(p.link[1])}">${esc(p.link[0])}</a></p>`:""}</div>${p.play?`<div class="play"><div class="play-row"><button type="button" class="btn start" data-src="${esc(p.play)}" data-title="${esc(p.t)}">Play ${esc(p.t)}</button><span class="small">Runs in your browser, best on desktop with a mouse. <a href="${esc(p.itch)}">Open on itch.io</a></span></div><p class="mobile-note">This game runs on desktop browsers. <a href="${esc(p.itch)}">See it on itch.io</a></p></div>`:""}
+</article>`).join("");
+document.getElementById("projects").addEventListener("click",e=>{
+ const b=e.target.closest(".start");if(!b)return;
+ const box=document.createElement("div");box.className="screen";
+ const f=document.createElement("iframe");f.src=b.dataset.src;f.title=b.dataset.title+", playable in the browser";
+ f.allow="autoplay; fullscreen; gamepad";f.allowFullscreen=true;box.appendChild(f);
+ b.closest(".play-row").after(box);
+ const fit=()=>{f.style.transform=`scale(${Math.min(1,box.clientWidth/1280)})`};fit();new ResizeObserver(fit).observe(box);b.textContent="Playing below";b.disabled=true;box.scrollIntoView({behavior:"smooth",block:"center"});f.focus();
+});
+// recommendations: add more objects to R and the carousel cycles through them
+const R=[
+ {who:"Guilherme Alan Johann",role:"Studio Head, Aurea Games Studio. Hired Cezar to co-develop a project with him",text:["Excellent programmer! Great technical knowledge and very attentive to architecture and general code quality. I had the pleasure of working with Cezar on a 6-month project and he has always shown great professionalism, dedication, and competence. I highly recommend him!"]},
+ {who:"Tancr\u00e8de Chazallet",role:"Owner, BitBuildr (UK). Hired Cezar to co-develop his game",text:["Cezar brought innovative ideas to the table, significantly enhancing the project\u2019s outcome. His technical skills are top-notch, and he delivered high-quality work that often exceeded my expectations. I highly recommend Cezar to any team looking for a dedicated, skilled, and creative Unity developer."]},
+ {who:"Vit\u00f3ria Karolay Gudiel",role:"Pixel artist and animator. Worked with Cezar on the same team",text:["His expertise with agile methodologies was essential for organizing a smooth workflow between the art and development departments, leading to faster iterations in project creation. He energizes the team and, no matter the situation, always says, \u2018Yes, this may be hard, but we can do it!\u2019"]},
+ {who:"Felipe De Godoy",role:"Senior Data Engineer",text:["His code is notable for its clarity, maintainability, and efficiency, adhering to best practices in object-oriented programming and design patterns. He skillfully optimizes for performance while ensuring intuitive user experiences."]},
+ {who:"Felipe Augusto",role:"Senior Software Engineer",text:["His expertise in Unity and C# is truly remarkable, evident in his ability to craft captivating gameplay mechanics and innovative systems."]}
+];
+const rec=document.getElementById("rec"),dots=document.getElementById("dots");
+rec.innerHTML=R.map((r,i)=>`<figure class="${i?"":"on"}" aria-roledescription="slide" aria-label="${i+1} of ${R.length}"><blockquote>${r.text.map((t,j)=>`<p>${j==0?"\u201C":""}${esc(t)}${j==r.text.length-1?"\u201D":""}</p>`).join("")}</blockquote><figcaption>${esc(r.who)}<span>${esc(r.role)}</span></figcaption></figure>`).join("");
+if(R.length>1){
+ document.getElementById("recnav").hidden=false;
+ dots.innerHTML=R.map((r,i)=>`<button type="button" aria-label="Show recommendation ${i+1}"${i?"":' aria-current="true"'}></button>`).join("");
+ const F=[...rec.children],D=[...dots.children];let cur=0,timer;
+ const show=n=>{cur=(n+R.length)%R.length;F.forEach((f,i)=>f.classList.toggle("on",i==cur));D.forEach((d,i)=>d.i==cur?d.setAttribute("aria-current","true"):d.removeAttribute("aria-current"))};
+ const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const start=()=>{if(!still){clearInterval(timer);timer=setInterval(()=>show(cur+1),8000)}},stop=()=>clearInterval(timer);
+ document.getElementById("prev").onclick=()=>{show(cur-1);start()};
+ document.getElementById("next").onclick=()=>{show(cur+1);start()};
+ D.forEach((d,i)=>d.onclick=()=>{show(i);start()});
+ const box=document.getElementById("recommendations");
+ box.addEventListener("mouseenter",stop);box.addEventListener("mouseleave",start);
+ box.addEventListener("focusin",stop);box.addEventListener("focusout",start);
+ box.addEventListener("keydown",e=>{if(e.key=="ArrowLeft")show(cur-1);if(e.key=="ArrowRight")show(cur+1)});
+ start();
+}
+}
+</script>
+</body>
+</html>
